@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarang Gaddam | Mechanical Engineering Portfolio</title>
+  <meta name="description" content="Mechanical Engineering portfolio of Tarang Gaddam (UCLA '28) — Drivetrain systems, robotics, FEA, CNC machining, and software integration." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ucla: {
+              blue: '#2774AE',
+              dark: '#1D5A8A',
+              darker: '#003B5C',
+              light: '#EAF3FA',
+              gold: '#FFD100',
+            },
+            surface: {
+              bg: '#F3F5F8',
+              card: '#FFFFFF',
+              subtle: '#E8EDF2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F3F5F8;
+      color: #0F172A;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+      border-color: rgba(39, 116, 174, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ucla-blue selection:text-white">
+
+  <!-- ==================== CONSISTENT NAVIGATION ==================== -->
+  <nav class="sticky top-0 z-40 bg-surface-bg/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="font-semibold text-slate-900 tracking-tight text-base hover:text-ucla-blue transition-colors">
+          Tarang Gaddam
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#about" class="hover:text-ucla-blue transition-colors">About</a>
+          <a href="#clubs" class="hover:text-ucla-blue transition-colors">Experience</a>
+          <a href="#projects" class="hover:text-ucla-blue transition-colors">Projects</a>
+          <a href="#skills" class="hover:text-ucla-blue transition-colors">Skills</a>
+          <a href="#community" class="hover:text-ucla-blue transition-colors">Community</a>
+          <a href="#contact" class="hover:text-ucla-blue transition-colors">Contact</a>
+          <button
+            type="button"
+            onclick="openResumeModal()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-ucla-blue text-white text-sm font-medium hover:bg-ucla-dark transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Resume
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-200/70 transition-colors"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-4 space-y-1.5 text-sm font-medium text-slate-700">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">About</a>
+      <a href="#clubs" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Experience</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Skills</a>
+      <a href="#community" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Community</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Contact</a>
+      <button
+        type="button"
+        onclick="openResumeModal(); toggleMobileMenu(false);"
+        class="w-full mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-ucla-blue text-white font-medium hover:bg-ucla-dark transition-colors"
+      >
+        View Resume (PDF)
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION (WITH HEADSHOT) ==================== -->
+  <header id="top" class="pt-14 pb-14 sm:pt-20 sm:pb-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col-reverse md:flex-row items-center md:items-start justify-between gap-10 lg:gap-14">
+        <div class="flex-1 max-w-2xl text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ucla-light border border-ucla-blue/20 text-ucla-darker text-xs font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-ucla-blue"></span>
+            Mechanical Engineering @ UCLA &bull; Class of 2028
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+            Tarang Gaddam
+          </h1>
+
+          <p class="mt-4 text-lg sm:text-xl text-slate-600 leading-relaxed">
+            Designing high-load drivetrains, combat robotics hardware, and autonomous systems—from CAD and Ansys FEA through in-house CNC machining.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 text-sm text-slate-600 font-mono">
+            <span>GPA: <strong class="text-slate-900">3.911 / 4.0</strong></span>
+            <span class="text-slate-300">|</span>
+            <span>Tau Beta Pi Member</span>
+            <span class="text-slate-300">|</span>
+            <span>Los Angeles, CA</span>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <button
+              type="button"
+              onclick="openResumeModal()"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-ucla-blue text-white text-sm font-medium hover:bg-ucla-dark transition-colors shadow-sm"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              View Resume
+            </button>
+
+            <a
+              href="https://www.linkedin.com/in/tarang-gaddam/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm font-medium hover:border-ucla-blue hover:text-ucla-blue transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              LinkedIn
+            </a>
+
+            <a
+              href="https://github.com/tgaddam2?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm font-medium hover:border-ucla-blue hover:text-ucla-blue transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              GitHub
+            </a>
+
+            <a
+              href="mailto:taranggaddam@gmail.com"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm font-medium hover:border-ucla-blue hover:text-ucla-blue transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Email
+            </a>
+          </div>
+        </div>
+
+        <!-- Headshot Slot -->
+        <div class="shrink-0">
+          <div class="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-2xl overflow-hidden bg-white border-2 border-white shadow-md ring-1 ring-slate-200/80">
+            <img
+              src="./images/headshot.jpg"
+              alt="Tarang Gaddam Headshot"
+              class="w-full h-full object-cover object-top"
+              onerror="this.classList.add('hidden'); document.getElementById('headshotFallback').classList.remove('hidden');"
+            />
+            <div id="headshotFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-ucla-light/60 text-ucla-darker p-6 text-center">
+              <svg class="w-12 h-12 text-ucla-blue/70 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+              <span class="text-xs font-mono text-slate-600">Add headshot at<br /><strong class="text-ucla-darker">images/headshot.jpg</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 pb-24">
+
+    <!-- ==================== ABOUT ME ==================== -->
+    <section id="about" class="scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-10 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+          <div class="lg:w-1/3">
+            <h2 class="text-xs font-mono uppercase tracking-widest text-ucla-blue font-semibold">About Me</h2>
+            <p class="mt-2 text-2xl font-bold text-slate-900 tracking-tight">
+              Bridging mechanical design, analysis, and fabrication.
+            </p>
+            <div class="mt-5 p-4 rounded-xl bg-surface-bg border border-slate-200/70 space-y-1.5 text-sm">
+              <p class="font-semibold text-slate-900">University of California, Los Angeles</p>
+              <p class="text-slate-600">B.S. Mechanical Engineering</p>
+              <p class="text-slate-500 text-xs font-mono">Expected June 2028 &bull; GPA 3.911/4.0</p>
+            </div>
+          </div>
+
+          <div class="lg:w-2/3 space-y-4 text-slate-600 leading-relaxed text-[15.5px]">
+            <p>
+              I’m Tarang Gaddam, a Mechanical Engineering student at UCLA (Class of 2028) and member of Tau Beta Pi with a focus on drivetrain systems, robotics, and high-load mechanical design. Across Bruin Formula Racing (FSAE) and ASME Flagship Robotics, I take hardware from concept through CAD, Ansys FEA validation, topology optimization, and in-house CNC machining—whether I’m architecting an in-wheel planetary gearbox or engineering combat-ready weapon mounts.
+            </p>
+            <p>
+              My engineering background bridges mechanical hardware with software and autonomy, shaped by developing a real-time OpenCV and ROS lane-detection pipeline at Boston University RISE, prototyping a custom differential swerve drive, and leading FIRST Robotics teams from the ground up. Outside the machine shop, I’m passionate about STEM outreach and mentorship—having founded elementary STEM camps, coached middle school robotics, and spent hundreds of hours tutoring competitive and SAT math.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLUBS & EXPERIENCE ==================== -->
+    <section id="clubs" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-xs font-mono uppercase tracking-widest text-ucla-blue font-semibold">Clubs &amp; Leadership</h2>
+          <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Engineering Experience</h3>
+        </div>
+        <p class="text-sm text-slate-500">Click any experience for full technical details, photos, and videos.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Experience 1: Bruin Formula Racing -->
+        <article
+          onclick="openExperienceModal('fsae')"
+          class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+        >
+          <div class="relative h-52 overflow-hidden bg-slate-100">
+            <img
+              src="images/fsae/thumbnail.jpg"
+              alt="Bruin Formula Racing FSAE Drivetrain"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-medium backdrop-blur-sm">
+              Details &amp; Media
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
+              <span>Sept 2024 – Present</span>
+              <span class="text-slate-400">UCLA</span>
+            </div>
+            <h4 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
+              Bruin Formula Racing (FSAE)
+            </h4>
+            <p class="text-sm font-medium text-slate-700 mt-0.5">
+              Hub Motor Lead &bull; Drivetrain Mounts RE
+            </p>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
+              Leading the transition to an in-wheel hub motor drivetrain with a 7.5:1 planetary gearbox, and engineering topology-optimized, CNC-machined differential and motor mounts.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">SolidWorks</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Ansys FEA</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">CNC</span>
+              </div>
+              <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
+                Read more &rarr;
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Experience 2: ASME Flagship Robotics -->
+        <article
+          onclick="openExperienceModal('asme')"
+          class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+        >
+          <div class="relative h-52 overflow-hidden bg-slate-100">
+            <img
+              src="images/asme/thumbnail.jpg"
+              alt="ASME Flagship Robotics Apollo Weapon Subteam"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-medium backdrop-blur-sm">
+              Details &amp; Media
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
+              <span>Sept 2024 – Present</span>
+              <span class="text-slate-400">UCLA</span>
+            </div>
+            <h4 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
+              ASME Flagship Robotics
+            </h4>
+            <p class="text-sm font-medium text-slate-700 mt-0.5">
+              Apollo Weapon Subteam Member
+            </p>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
+              Designing high-strength weapon mount columns validated in Ansys FEA and integrating impact-rated motion hardware for robot-on-robot combat.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">SolidWorks</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Ansys FEA</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Robotics</span>
+              </div>
+              <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
+                Read more &rarr;
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Experience 3: FIRST Robotics (Single card, split in popup) -->
+        <article
+          onclick="openExperienceModal('first')"
+          class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+        >
+          <div class="relative h-52 overflow-hidden bg-slate-100">
+            <img
+              src="images/first/thumbnail 1.png"
+              alt="FIRST Robotics Competition and FIRST Tech Challenge"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-medium backdrop-blur-sm">
+              Details &amp; Media
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
+              <span>Jan 2021 – May 2024</span>
+              <span class="text-slate-400">Orlando, FL</span>
+            </div>
+            <h4 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
+              FIRST Robotics (FRC &amp; FTC)
+            </h4>
+            <p class="text-sm font-medium text-slate-700 mt-0.5">
+              1902 Exploding Bacon &bull; 20344 Cattlebots
+            </p>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
+              Directed mechanical design for a 40-member FRC team, built a 90%+ reliability climber, and founded FTC 20344 Cattlebots from inception to state recognition.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Onshape</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Leadership</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Prototyping</span>
+              </div>
+              <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
+                Read more &rarr;
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS & RESEARCH ==================== -->
+    <section id="projects" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-xs font-mono uppercase tracking-widest text-ucla-blue font-semibold">Projects &amp; Research</h2>
+          <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Selected Technical Work</h3>
+        </div>
+        <p class="text-sm text-slate-500">Click any project for full details and photos.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Project 1: Differential Swerve -->
+        <article
+          onclick="openExperienceModal('swerve')"
+          class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+        >
+          <div class="h-44 overflow-hidden bg-slate-100">
+            <img
+              src="images/swerve/thumbnail.png"
+              alt="Differential Swerve Drive Prototype"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-xs font-mono text-ucla-blue">Jan 2023 – Present</span>
+            <h4 class="mt-1 text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">Differential Swerve Drive</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+              Custom differential swerve modules designed in Onshape, iterated across 20+ FDM 3D-printed prototypes with Python and PlatformIO controls.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700 font-medium">Onshape</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700 font-medium">Python</span>
+              </div>
+              <span class="text-xs font-semibold text-ucla-blue">Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: BU RISE Lane Detection -->
+        <article
+          onclick="openExperienceModal('rise')"
+          class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+        >
+          <div class="h-44 overflow-hidden bg-slate-100">
+            <img
+              src="images/rise/thumbnail.png"
+              alt="Autonomous Lane Detection with OpenCV and ROS"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-xs font-mono text-ucla-blue">May 2023 – July 2023 &bull; BU RISE</span>
+            <h4 class="mt-1 text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">Autonomous Lane Detection</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+              Lightweight, real-time OpenCV and Python lane-detection pipeline integrated with ROS for autonomous robotic road navigation.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700 font-medium">OpenCV</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700 font-medium">ROS</span>
+              </div>
+              <span class="text-xs font-semibold text-ucla-blue">Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: MathWorks M3 Challenge -->
+        <article
+          onclick="openExperienceModal('m3')"
+          class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+        >
+          <div class="h-44 overflow-hidden bg-slate-100">
+            <img
+              src="images/m3/thumbnail.png"
+              alt="MathWorks M3 Challenge Mathematical Modeling"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-xs font-mono text-ucla-blue">Dec 2022 – Mar 2024</span>
+            <h4 class="mt-1 text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">MathWorks M3 Challenge</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+              Lead Programmer building data-driven mathematical models to solve real-world problems; Honorable Award &amp; scholarship (Top 22 of 650 teams).
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700 font-medium">Python</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700 font-medium">MATLAB</span>
+              </div>
+              <span class="text-xs font-semibold text-ucla-blue">Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS & AWARDS ==================== -->
+    <section id="skills" class="scroll-mt-24">
+      <div class="mb-8">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-ucla-blue font-semibold">Capabilities</h2>
+        <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Technical Skills &amp; Honors</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7">
+          <h4 class="text-sm font-mono uppercase tracking-wider text-ucla-blue font-semibold mb-4">
+            CAD, Simulation &amp; Software
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">SolidWorks</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Ansys FEA</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Altair Inspire</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Onshape</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Autodesk Inventor</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Fusion 360</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">MATLAB</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Java</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">SQL</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">ROS / ROS 2</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Git</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">MOS Certified</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7">
+          <h4 class="text-sm font-mono uppercase tracking-wider text-ucla-blue font-semibold mb-4">
+            Machining &amp; Fabrication
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">CNC Mill</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Lathe</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">CNC Router</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">3D Printing</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Laser Cutter</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Drill Press</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Bandsaw</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Miter / Chop Saw</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Jigsaw</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Angle Grinder</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Belt Sander</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface-bg border border-slate-200/80 text-sm text-slate-700 font-medium">Dremel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7">
+        <h4 class="text-sm font-mono uppercase tracking-wider text-ucla-blue font-semibold mb-4">
+          Honors &amp; Awards
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <div class="p-3.5 rounded-xl bg-surface-bg border border-slate-200/70">
+            <p class="font-semibold text-slate-900">Tau Beta Pi</p>
+            <p class="text-slate-600 text-xs mt-1">Engineering Honor Society Member (UCLA)</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-bg border border-slate-200/70">
+            <p class="font-semibold text-slate-900">MathWorks M3 Challenge</p>
+            <p class="text-slate-600 text-xs mt-1">Honorable Award (Top 22 of 650 teams)</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-bg border border-slate-200/70">
+            <p class="font-semibold text-slate-900">AIME &amp; Mu Alpha Theta</p>
+            <p class="text-slate-600 text-xs mt-1">AIME Qualifier &bull; MA&Theta; Top 10 State Award</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-bg border border-slate-200/70">
+            <p class="font-semibold text-slate-900">PLTW Engineering</p>
+            <p class="text-slate-600 text-xs mt-1">Project Lead The Way Engineering Recognition</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMMUNITY & MENTORSHIP ==================== -->
+    <section id="community" class="scroll-mt-24">
+      <div class="mb-8">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-ucla-blue font-semibold">Outreach</h2>
+        <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Community Service &amp; Mentorship</h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5">
+          <div class="flex items-center justify-between text-xs font-mono text-ucla-blue">
+            <span>STEM Camp Founder &amp; Volunteer</span>
+            <span class="text-slate-400">Summer 2023</span>
+          </div>
+          <h4 class="mt-1 font-semibold text-slate-900">Exploding Bacon, FRC 1902</h4>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Organized and led two week-long hands-on STEM camps at Lake Highland Preparatory School introducing elementary students to engineering concepts.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5">
+          <div class="flex items-center justify-between text-xs font-mono text-ucla-blue">
+            <span>Math Tutor &amp; FTC Robotics Coach</span>
+            <span class="text-slate-400">2021 – 2024</span>
+          </div>
+          <h4 class="mt-1 font-semibold text-slate-900">Orlando Science High School</h4>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Mentored 30 elementary and middle school students in competitive math on weekends and coached 20 middle schoolers on FTC robot design and programming.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5">
+          <div class="flex items-center justify-between text-xs font-mono text-ucla-blue">
+            <span>Volunteer (300+ Hours)</span>
+            <span class="text-slate-400">2021 – 2023</span>
+          </div>
+          <h4 class="mt-1 font-semibold text-slate-900">A Gift for Teaching</h4>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Contributed over 300 volunteer hours supporting local teachers at a free school-supplies store through inventory management and checkout assistance.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5">
+          <div class="flex items-center justify-between text-xs font-mono text-ucla-blue">
+            <span>SAT Math Tutor &amp; Problem Writer</span>
+            <span class="text-slate-400">2019 – 2024</span>
+          </div>
+          <h4 class="mt-1 font-semibold text-slate-900">Schoolhouse &amp; Mu Alpha Theta</h4>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Tutored 10 students annually in SAT Math targeting up to an 800 score, coached younger competitors, and authored 30+ elementary competition math problems.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-8 sm:p-12 text-center shadow-sm">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-ucla-blue font-semibold">Contact</h2>
+        <h3 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          Let’s connect about engineering internships &amp; opportunities.
+        </h3>
+        <p class="mt-3 max-w-xl mx-auto text-sm sm:text-base text-slate-600">
+          Always open to discussing mechanical design, robotics, drivetrain engineering, or upcoming internship roles.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="mailto:taranggaddam@gmail.com?subject=Engineering%20Opportunity%20%E2%80%94%20Tarang%20Gaddam"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-ucla-blue text-white font-medium text-sm hover:bg-ucla-dark transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Send an Email
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/tarang-gaddam/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-surface-bg border border-slate-300 text-slate-800 font-medium text-sm hover:border-ucla-blue hover:text-ucla-blue transition-colors"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+            Connect on LinkedIn
+          </a>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-slate-600 font-mono">
+          <a href="tel:4077149693" class="hover:text-ucla-blue transition-colors">(407) 714-9693</a>
+          <a href="mailto:taranggaddam@gmail.com" class="hover:text-ucla-blue transition-colors">taranggaddam@gmail.com</a>
+          <a href="https://github.com/tgaddam2?tab=repositories" target="_blank" rel="noopener noreferrer" class="hover:text-ucla-blue transition-colors">github.com/tgaddam2</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200/80 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>&copy; <span id="year"></span> Tarang Gaddam. Built with HTML5 &amp; Tailwind CSS.</p>
+      <p class="font-mono text-slate-400">UCLA Mechanical Engineering</p>
+    </div>
+  </footer>
+
+  <!-- ==================== IN-BROWSER PDF RESUME MODAL ==================== -->
+  <div
+    id="resumeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 modal-backdrop p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resumeModalTitle"
+  >
+    <div class="bg-white rounded-2xl w-full max-w-4xl h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-surface-bg">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-ucla-blue"></span>
+          <h3 id="resumeModalTitle" class="font-semibold text-slate-900 text-sm sm:text-base">
+            Tarang Gaddam — Resume.pdf
+          </h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            href="./Tarang%20Gaddam%20Resume.pdf"
+            download="Tarang Gaddam Resume.pdf"
+            class="px-3 py-1.5 rounded-lg bg-ucla-blue text-white text-xs font-medium hover:bg-ucla-dark transition-colors"
+          >
+            Download PDF
+          </a>
+          <button
+            type="button"
+            onclick="closeResumeModal()"
+            class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition-colors"
+            aria-label="Close resume viewer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 bg-slate-100 relative">
+        <iframe
+          id="resumeFrame"
+          src="./Tarang%20Gaddam%20Resume.pdf#view=FitH"
+          title="Tarang Gaddam Resume PDF"
+          class="w-full h-full border-0"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXPERIENCE DETAIL + GROUPED MEDIA GALLERY MODAL ==================== -->
+  <div
+    id="experienceModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 modal-backdrop p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="expModalTitle"
+  >
+    <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <!-- Sticky Header -->
+      <div class="flex items-start justify-between px-6 py-4 border-b border-slate-200 bg-surface-bg shrink-0">
+        <div>
+          <span id="expModalMeta" class="text-xs font-mono text-ucla-darker font-semibold"></span>
+          <h3 id="expModalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5"></h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeExperienceModal()"
+          class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors"
+          aria-label="Close experience details"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Body: Detailed Info -> Grouped Photos & Videos -->
+      <div id="expModalScroll" class="p-6 sm:p-8 overflow-y-auto flex-1 space-y-8 bg-white">
+        <div id="expModalDetails" class="space-y-6"></div>
+
+        <!-- High-Contrast Media Gallery Header -->
+        <div class="pt-6 border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-3 border-b border-slate-200/80">
+            <div class="flex flex-wrap items-center gap-3">
+              <h4 class="text-base font-bold tracking-tight text-slate-900">
+                Media Gallery
+              </h4>
+              <span
+                id="expGalleryCountBadge"
+                class="px-2.5 py-0.5 rounded-full bg-ucla-darker text-white text-xs font-mono font-medium"
+              ></span>
+            </div>
+            <span class="text-xs font-medium text-slate-600">Click any photo or video to expand</span>
+          </div>
+
+          <div id="expGalleryGroups" class="space-y-8">
+            <!-- Dynamically populated media groups -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX (IMAGES + VIDEOS) ==================== -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/92 modal-backdrop p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button
+      type="button"
+      onclick="closeLightbox()"
+      class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
+      aria-label="Close enlarged media"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      onclick="navigateLightbox(-1)"
+      class="absolute left-3 sm:left-6 z-10 p-2.5 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
+      aria-label="Previous item"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <figure class="max-w-4xl w-full flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="" class="hidden max-h-[78vh] w-auto rounded-xl object-contain shadow-2xl" />
+      <video
+        id="lightboxVideo"
+        controls
+        playsinline
+        class="hidden max-h-[78vh] max-w-full rounded-xl shadow-2xl bg-black"
+      ></video>
+      <figcaption
+        id="lightboxCaption"
+        class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-white/20 text-sm text-white shadow-lg"
+      ></figcaption>
+    </figure>
+
+    <button
+      type="button"
+      onclick="navigateLightbox(1)"
+      class="absolute right-3 sm:right-6 z-10 p-2.5 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
+      aria-label="Next item"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ==================== INTERACTIVITY & EXPERIENCE DATA ==================== -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function toggleMobileMenu(forceState) {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : isHidden;
+      mobileMenu.classList.toggle('hidden', !shouldShow);
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(false));
+    });
+
+    // ==================== EXPERIENCE DETAILS & GROUPED MEDIA ====================
+    const experienceData = {
+      fsae: {
+        meta: 'Sept 2024 – Present • Los Angeles, CA',
+        title: 'Bruin Formula Racing (FSAE)',
+        folder: 'images/fsae/',
+        tools: ['SolidWorks', 'Ansys FEA', 'Altair Inspire', 'CNC Milling', 'Manual Machining', 'Topology Optimization'],
+        roles: [
+          {
+            title: 'Hub Motor Lead',
+            dates: 'Sept 2024 – Present',
+            bullets: [
+              'Leading the team’s transition to an in-wheel hub motor drivetrain by developing a planetary gearbox architecture and establishing a 6–9 month implementation roadmap for vehicle integration.',
+              'Designing a 7.5:1 planetary gearbox in SolidWorks for a 13.8 Nm motor within a 5-inch diameter envelope, establishing 20+ design constraints to guide gearbox layout, mounting interfaces, and future vehicle integration.',
+              'Evaluating 10+ gear configurations through trade studies, analyzing gear mesh forces, planet pin shear loading, packaging constraints, and manufacturability to optimize gearbox performance.'
+            ]
+          },
+          {
+            title: 'Drivetrain Differential & Motor Mounts Responsible Engineer',
+            dates: 'May 2025 – May 2026',
+            bullets: [
+              'Designed differential and motor mounts in SolidWorks to accommodate a drivetrain architecture shift, transitioning from eccentric chain tensioning to a shim-based system with structural through-bolted chassis integration.',
+              'Resolved prior-year reliability issues by moving from tab-mounted brackets to through-bolt structural integration while improving overall drivetrain packaging.',
+              'Validated mount integrity using Ansys FEA, achieving a 1.6 factor of safety under peak dynamic loading and simulated 2g vehicle forces.',
+              'Achieved a 23.57% reduction in component mass through topology optimization while maintaining all structural requirements for endurance and sprint competitions.',
+              'Manufactured mounts in-house using CNC and manual machining to guarantee tight tolerances for proper chain alignment.'
+            ]
+          }
+        ],
+        mediaGroups: [
+          {
+            title: 'In-Wheel Hub Motor & Planetary Gearbox',
+            caption: '7.5:1 planetary gearbox CAD, 5-inch wheel envelope packaging studies, and gear configuration trade studies for the in-wheel hub motor drivetrain.',
+            items: [
+              { file: 'planetary gearbox cad.png' }
+            ]
+          },
+          {
+            title: 'CNC & Manual Machining',
+            caption: 'In-house CNC milling and manual machining of shim-based differential and motor mounts to hold tight chain-alignment tolerances.',
+            items: [
+              { file: 'cnc 1.png' },
+              { file: 'cnc 2.png' },
+              { file: 'cnc 3.png' },
+              { file: 'cnc 4.png' },
+              { file: 'cnc vid.mp4', type: 'video' }
+            ]
+          },
+          {
+            title: 'Topology Optimization & FEA',
+            caption: 'Altair Inspire topology optimization and Ansys FEA validation achieving a 23.57% mass reduction with a 1.6 factor of safety under 2g dynamic loading.',
+            items: [
+              { file: 'top op 1.png' },
+              { file: 'top op 2.png' },
+              { file: 'ldm fea.png' },
+              { file: 'rdm fea.png' }
+            ]
+          },
+          {
+            title: 'Overall Mounts Assembly',
+            caption: 'Shim-based chain tensioning architecture with structural through-bolted chassis integration.',
+            items: [
+              { file: 'diff assembly.png' },
+              { file: 'motor assembly.png' },
+              { file: 'full assembly.png' }
+            ]
+          }
+        ]
+      },
+      asme: {
+        meta: 'Sept 2024 – Present • Los Angeles, CA',
+        title: 'ASME Flagship Robotics',
+        folder: 'images/asme/',
+        tools: ['SolidWorks', 'Ansys FEA', 'High-Load Hardware', 'Combat Robotics'],
+        roles: [
+          {
+            title: 'Apollo Weapon Subteam Member',
+            dates: 'Sept 2024 – Present',
+            bullets: [
+              'Designed weapon mount columns in SolidWorks engineered to withstand >2000 N static and peak operational loads.',
+              'Validated structural integrity and load paths using Ansys FEA simulations to prevent yielding under shock loads.',
+              'Sourced and integrated high-strength fasteners, bearings, and motion components rated for repeated >3000 N dynamic impact forces during robot-on-robot combat.'
+            ]
+          }
+        ],
+        mediaGroups: [
+          {
+            title: 'Weapon Mount Columns & FEA',
+            caption: 'SolidWorks CAD and Ansys FEA validation for >2000 N static loads and >3000 N dynamic combat impacts.',
+            items: [
+              { file: 'weapon 1.jpg' },
+              { file: 'weapon top assembly V3 1.png' },
+              { file: 'weapon top assembly V3 2.png' },
+              { file: 'fea 1.png' },
+              { file: 'fea 2.png' },
+              { file: 'fea 3.png' },
+              { file: 'fea 4.png' },
+              { file: 'built in hand.jpg' },
+              { file: 'built.jpg' },
+              { file: 'running bot.mp4', type: 'video' }
+            ]
+          }
+        ]
+      },
+      first: {
+        meta: 'Jan 2021 – May 2024 • Orlando, FL',
+        title: 'FIRST Robotics (FRC & FTC)',
+        folder: 'images/first/',
+        tools: ['Onshape', 'CAD', 'Rapid Prototyping', 'Team Leadership', 'Match Strategy'],
+        roles: [
+          {
+            title: 'FRC 1902 — Exploding Bacon (Mechanical & Strategy Lead)',
+            dates: 'Jan 2021 – May 2024',
+            bullets: [
+              'Led initial FRC robot design discussions within a 40-member team to establish core concepts and architecture for shooting and climbing mechanisms.',
+              'Designed and implemented a robot climber enabling climbs under 30 seconds with a 90%+ success rate across 30+ competition matches.',
+              'Spearheaded recruitment efforts by interviewing and onboarding younger students, and ran fundraising initiatives to ensure multi-year team sustainability.'
+            ]
+          },
+          {
+            title: 'FTC 20344 — Cattlebots (Founder, Captain & Mechanical Lead)',
+            dates: 'Jan 2021 – May 2024',
+            bullets: [
+              'Founded and led FTC 20344 Cattlebots from its inception in 2021, building a cohesive 8-member team with diverse technical skills.',
+              'Managed the end-to-end engineering design process, including custom mechanism fabrication to meet annual game rules.',
+              'Guided the team to recognition at both regional and state-level FTC competitions.',
+              'Coordinated team volunteering and community outreach initiatives to introduce local students to STEM, engineering fundamentals, and robotics.'
+            ]
+          }
+        ],
+        mediaGroups: [
+          {
+            title: 'FRC 1902 — Exploding Bacon',
+            caption: '40-member FRC competition robots, sub-30s climber mechanism (90%+ match success), and shooting mechanism prototypes.',
+            items: [
+              { file: 'frc/crescendo 1.jpg' },
+              { file: 'frc/crescendo 2.png' },
+              { file: 'frc/climb reveal.mp4', type: 'video' },
+              { file: 'frc/climbing.mp4', type: 'video' }
+            ]
+          },
+          {
+            title: 'FTC 20344 — Cattlebots',
+            caption: 'Founded 8-member FTC team builds, custom mechanisms, regional/state competition runs, and community volunteering and outreach.',
+            items: [
+              { file: 'ftc/Full Robot 2 - Meet 3.png' },
+              { file: 'ftc/volunteer 1.png' },
+              { file: 'ftc/volunteer 2.png' },
+              { file: 'ftc/volunteer 3.png' }
+            ]
+          }
+        ]
+      },
+      swerve: {
+        meta: 'Jan 2023 – Present • Personal Project',
+        title: 'Differential Swerve Drive',
+        folder: 'images/swerve/',
+        tools: ['Onshape', 'FDM 3D Printing', 'Python', 'PlatformIO', 'Electronics'],
+        roles: [
+          {
+            title: 'Mechanical & Controls Designer',
+            dates: 'Jan 2023 – Present',
+            bullets: [
+              'Utilized Onshape to design compact, custom differential swerve drive modules during the robotics off-season.',
+              'Employed FDM 3D printing to iterate and validate 20+ mechanical prototypes for gear meshing and backlash reduction.',
+              'Developing full circuit diagrams and embedded drive control software using Python and PlatformIO.'
+            ]
+          }
+        ],
+        mediaGroups: [
+          {
+            title: 'CAD & 3D-Printed Prototypes',
+            caption: '20+ FDM 3D-printed differential swerve module iterations and electronics bench testing.',
+            items: [
+              { file: 'swerve module.png' },
+              { file: 'single module wiring.png' }
+            ]
+          }
+        ]
+      },
+      rise: {
+        meta: 'May 2023 – July 2023 • Boston, MA',
+        title: 'Boston University RISE — Autonomous Lane Detection',
+        folder: 'images/rise/',
+        tools: ['Python', 'OpenCV', 'ROS', 'Computer Vision', 'Sensor Synchronization'],
+        roles: [
+          {
+            title: 'Research Intern',
+            dates: 'May 2023 – July 2023',
+            bullets: [
+              'Developed a lightweight lane detection algorithm using OpenCV and Python, implementing image processing pipelines for robust navigation under variable lighting and real-time constraints.',
+              'Integrated the detection script with ROS (Robot Operating System) and network-connected peripherals to synchronize live sensor data on an autonomous robot.',
+              'Synthesized and presented research findings at a poster symposium, communicating complex algorithmic performance trade-offs.'
+            ]
+          }
+        ],
+        mediaGroups: [
+          {
+            title: 'OpenCV & ROS Pipeline',
+            caption: 'Real-time lane detection testing and poster symposium presentation.',
+            items: [
+              { file: 'poster.png' }
+            ]
+          }
+        ]
+      },
+      m3: {
+        meta: 'Dec 2022 – March 2024 • National Competition',
+        title: 'MathWorks M3 Challenge',
+        folder: 'images/m3/',
+        tools: ['Python', 'MATLAB', 'Mathematical Modeling', 'Data Analysis'],
+        roles: [
+          {
+            title: 'Lead Programmer',
+            dates: 'Dec 2022 – March 2024',
+            bullets: [
+              'Applied data-driven mathematical modeling and iterative simulation to solve complex real-world problems under a 14-hour competition timeframe.',
+              'Earned an Honorable Award and scholarship, placing in the Top 22 out of 650 competing teams nationwide.'
+            ]
+          }
+        ],
+        mediaGroups: [
+          {
+            title: 'Modeling & Simulation Outputs',
+            caption: 'Data-driven modeling and simulation visualizations.',
+            items: [
+              { file: 'plot 1.png' },
+              { file: 'plot 2.png' },
+              { file: 'tv.jpg' },
+              { file: 'room.jpg' }
+            ]
+          }
+        ]
+      }
+    };
+
+    // Helpers
+    function resolveMediaSrc(folder, file) {
+      if (file.startsWith('http://') || file.startsWith('https://') || file.startsWith('./') || file.startsWith('/')) {
+        return file;
+      }
+      return folder + file;
+    }
+
+    function isVideoItem(item) {
+      return item.type === 'video' || /\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(item.file);
+    }
+
+    // ==================== RESUME MODAL LOGIC ====================
+    const resumeModal = document.getElementById('resumeModal');
+
+    function openResumeModal() {
+      resumeModal.classList.remove('hidden');
+      resumeModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResumeModal() {
+      resumeModal.classList.add('hidden');
+      resumeModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) closeResumeModal();
+    });
+
+    // ==================== EXPERIENCE DETAIL + GROUPED MEDIA MODAL ====================
+    const experienceModal = document.getElementById('experienceModal');
+    const expModalScroll = document.getElementById('expModalScroll');
+    const expModalDetails = document.getElementById('expModalDetails');
+    const expGalleryGroups = document.getElementById('expGalleryGroups');
+    const expGalleryCountBadge = document.getElementById('expGalleryCountBadge');
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxVideo = document.getElementById('lightboxVideo');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    let activeFlatMedia = [];
+    let activeMediaIndex = 0;
+
+    function openExperienceModal(key) {
+      const exp = experienceData[key];
+      if (!exp) return;
+
+      document.getElementById('expModalMeta').textContent = exp.meta;
+      document.getElementById('expModalTitle').textContent = exp.title;
+
+      // Render detailed roles & bullets
+      const rolesHtml = exp.roles.map(role => `
+        <div class="space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h4 class="text-base font-bold text-slate-900">${role.title}</h4>
+            <span class="text-xs font-mono text-ucla-darker font-medium">${role.dates}</span>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 leading-relaxed">
+            ${role.bullets.map(b => `
+              <li class="flex gap-2.5">
+                <span class="text-ucla-blue font-bold mt-0.5">&bull;</span>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      const toolsHtml = `
+        <div class="flex flex-wrap gap-2 pt-2">
+          ${exp.tools.map(t => `<span class="px-2.5 py-1 rounded-lg bg-ucla-light text-ucla-darker text-xs font-medium">${t}</span>`).join('')}
+        </div>
+      `;
+
+      expModalDetails.innerHTML = rolesHtml + toolsHtml;
+
+      // Flatten media items for seamless lightbox navigation & build grouped sections
+      activeFlatMedia = [];
+      let runningIndex = 0;
+
+      expGalleryGroups.innerHTML = exp.mediaGroups.map(group => {
+        const itemsHtml = group.items.map(item => {
+          const src = resolveMediaSrc(exp.folder, item.file);
+          const isVideo = isVideoItem(item);
+          const idx = runningIndex++;
+
+          activeFlatMedia.push({
+            src,
+            isVideo,
+            title: group.title
+          });
+
+          if (isVideo) {
+            return `
+              <button
+                type="button"
+                onclick="openLightbox(${idx})"
+                class="group relative aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-slate-900 hover:border-ucla-blue transition-colors focus:outline-none focus:ring-2 focus:ring-ucla-blue"
+              >
+                <video
+                  src="${src}#t=0.1"
+                  muted
+                  preload="metadata"
+                  playsinline
+                  class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
+                ></video>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-11 h-11 rounded-full bg-ucla-blue/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </span>
+                </div>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-slate-900/85 text-white text-[10px] font-mono uppercase tracking-wider">
+                  Video
+                </span>
+              </button>
+            `;
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="openLightbox(${idx})"
+              class="group aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 hover:border-ucla-blue transition-colors focus:outline-none focus:ring-2 focus:ring-ucla-blue"
+            >
+              <img
+                src="${src}"
+                alt="${group.title}"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-xl border border-slate-200 bg-surface-bg p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h5 class="text-sm font-bold text-slate-900">${group.title}</h5>
+              <span class="text-xs font-mono font-semibold text-ucla-darker">${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${group.caption}</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      expGalleryCountBadge.textContent = `${activeFlatMedia.length} ${activeFlatMedia.length === 1 ? 'item' : 'items'}`;
+
+      expModalScroll.scrollTop = 0;
+      experienceModal.classList.remove('hidden');
+      experienceModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeExperienceModal() {
+      experienceModal.classList.add('hidden');
+      experienceModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    experienceModal.addEventListener('click', (e) => {
+      if (e.target === experienceModal) closeExperienceModal();
+    });
+
+    // ==================== LIGHTBOX LOGIC (IMAGES + VIDEOS) ====================
+    function openLightbox(index) {
+      if (!activeFlatMedia.length) return;
+      activeMediaIndex = index;
+      const item = activeFlatMedia[index];
+
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.load();
+
+      if (item.isVideo) {
+        lightboxImg.classList.add('hidden');
+        lightboxVideo.classList.remove('hidden');
+        lightboxVideo.src = item.src;
+      } else {
+        lightboxVideo.classList.add('hidden');
+        lightboxImg.classList.remove('hidden');
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.title;
+      }
+
+      lightboxCaption.innerHTML = `
+        <span class="font-semibold text-white">${item.title}</span>
+        <span class="text-white/40">&bull;</span>
+        <span class="text-ucla-gold font-mono text-xs font-semibold">${index + 1} / ${activeFlatMedia.length}</span>
+      `;
+
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      lightboxVideo.pause();
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    }
+
+    function navigateLightbox(step) {
+      if (!activeFlatMedia.length) return;
+      activeMediaIndex = (activeMediaIndex + step + activeFlatMedia.length) % activeFlatMedia.length;
+      openLightbox(activeMediaIndex);
+    }
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!lightboxModal.classList.contains('hidden')) {
+          closeLightbox();
+        } else if (!experienceModal.classList.contains('hidden')) {
+          closeExperienceModal();
+        } else if (!resumeModal.classList.contains('hidden')) {
+          closeResumeModal();
+        }
+      } else if (!lightboxModal.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      }
+    });
+  </script>
+</body>
+</html>

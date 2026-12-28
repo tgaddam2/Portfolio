@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarang Gaddam's Portfolio</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply the Poppins font to the body */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Styles for the modal transitions */
+        .modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out;
+        }
+        /* Class to hide elements */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
+        
+        <!-- Main content flex container -->
+        <div class="flex flex-col space-y-8">
+
+            <!-- Header Section -->
+            <header class="flex flex-col-reverse md:flex-row items-center md:justify-between space-y-8 md:space-y-0 md:space-x-12 py-8">
+                <div class="text-center md:text-left">
+                    <h1 class="text-4xl lg:text-5xl font-bold">Tarang Gaddam</h1>
+                    <p class="text-xl text-slate-600 mt-1">Mechanical Engineering Student @ UCLA</p>
+                    <p class="text-md text-slate-500 mt-2 max-w-lg">Differential and Motor Mount RE for Bruin Formula Racing | Tau Beta Pi Candidate</p>
+                    <button id="open-resume-btn" class="mt-4 px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-200">
+                        View Resume
+                    </button>
+                </div>
+                <div class="w-48 h-48 overflow-hidden rounded-full shadow-md flex-shrink-0">
+                    <img class="w-[120%] h-[120%] object-cover object-[55%_-350%] transform scale-[1.5]" src="headshot.jpg" alt="Tarang Gaddam Headshot">
+                </div>
+                <!-- <img class="w-40 h-40 md:w-48 md:h-48 rounded-full object-cover object-[55%_0%] shadow-md flex-shrink-0" src="headshot.jpg" alt="Tarang Gaddam Headshot"> -->
+
+            </header>
+
+            <hr class="border-slate-200">
+
+            <!-- Responsive Grid for Content -->
+            <main class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Left Column -->
+                <div class="md:col-span-1 flex flex-col space-y-8">
+                    <!-- About Me Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h2 class="text-2xl font-bold mb-4">About Me</h2>
+                        <hr class="mb-4 border-slate-200">
+                        <p class="text-slate-600 text-justify">
+                            I am a passionate Mechanical Engineering student at UCLA (GPA: 3.839/4.0) with a strong interest in automotive engineering, robotics, and mechatronics. My experience in hands-on projects like Bruin Formula Racing and competitive robotics has provided me with practical skills in design, analysis, and manufacturing.
+                        </p>
+                    </div>
+
+                    <!-- Technical Skills Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h2 class="text-2xl font-bold mb-4">Technical Skills</h2>
+                        <hr class="mb-4 border-slate-200">
+                        <h3 class="text-lg font-semibold mb-2">Software & Design</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">SolidWorks</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Autodesk Inventor</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Onshape</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Ansys</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Altair Inspire</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">MATLAB</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Python</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Java</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">SQL</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">ROS/ROS 2</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Git</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Fusion 360</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mt-6 mb-2">Fabrication</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">CNC Mill</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Lathe</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Drill Press</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Bandsaw</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">CNC Router</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">3D Printing</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Laser Cutter</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="md:col-span-2 flex flex-col space-y-8">
+                    <!-- Experience Section -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h2 class="text-2xl font-bold mb-4">Experience</h2>
+                        <div id="experience-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Experience Card 1 -->
+                            <div class="project-card cursor-pointer group"
+                                data-title="Bruin Formula Racing - Drivetrain RE"
+                                data-images="https://placehold.co/800x600/3B82F6/FFFFFF?text=BFR,https://placehold.co/800x600/3B82F6/FFFFFF?text=CAD,https://placehold.co/800x600/3B82F6/FFFFFF?text=CNC"
+                                data-desc-overview="As the Drivetrain Differential and Motor Mounts Responsible Engineer, my role is to develop and validate critical components for UCLA's formula-style race car. This involves a complete engineering workflow from design and simulation to hands-on manufacturing and testing."
+                                data-desc-highlights="Validated mounts to withstand over 2g of dynamic loads during competition.;Utilized SolidWorks for CAD, Ansys for FEA, and Altair Inspire for topology optimization.;Manufactured all mounts in-house using CNC and manual machines.;Designed a specialized 4500 N chain tensioner tool for precise measurements.">
+                                <img src="https://placehold.co/400x300/3B82F6/FFFFFF?text=BFR" alt="Bruin Formula Racing" class="rounded-lg object-cover w-full h-40 transform transition-transform duration-300 group-hover:scale-105">
+                                <h3 class="text-lg font-bold mt-3">Bruin Formula Racing</h3>
+                                <p class="text-sm text-slate-600">CAD, FEA, and in-house manufacturing for the race car's drivetrain.</p>
+                            </div>
+                            <!-- Experience Card 2 -->
+                             <div class="project-card cursor-pointer group"
+                                data-title="ASME Flagship Robotics - Weapon Subteam"
+                                data-images="https://placehold.co/800x600/10B981/FFFFFF?text=ASME"
+                                data-desc-overview="On the Apollo Weapon Subteam, my focus was on designing and sourcing components for a high-impact combat robot. The primary challenge was ensuring the structural integrity and durability of the weapon system under extreme combat conditions."
+                                data-desc-highlights="Designed weapon mount columns to handle operational forces exceeding 2000 N.;Sourced mounting and motion hardware rated to endure multiple 3000 N impacts from other robots.">
+                                <img src="https://placehold.co/400x300/10B981/FFFFFF?text=ASME" alt="ASME Robotics" class="rounded-lg object-cover w-full h-40 transform transition-transform duration-300 group-hover:scale-105">
+                                <h3 class="text-lg font-bold mt-3">ASME Flagship Robotics</h3>
+                                <p class="text-sm text-slate-600">Designing and sourcing hardware for high-impact combat robotics.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects Section -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h2 class="text-2xl font-bold mb-4">Projects</h2>
+                        <div id="projects-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Project Card 1 -->
+                             <div class="project-card cursor-pointer group"
+                                data-title="Differential Swerve Drive"
+                                data-images="https://placehold.co/800x600/EF4444/FFFFFF?text=Swerve,https://placehold.co/800x600/EF4444/FFFFFF?text=3D+Print"
+                                data-desc-overview="This is an ongoing personal project to design and build a differential swerve drive module, a sophisticated drivetrain for agile and holonomic robots. The project encompasses mechanical design, digital fabrication, and embedded systems programming."
+                                data-desc-highlights="Utilized Onshape to design all mechanical components.;Employed FDM 3D printing to produce over 20 unique parts.;Currently developing circuit diagrams and control code using Python and PlatformIO.">
+                                <img src="https://placehold.co/400x300/EF4444/FFFFFF?text=Swerve" alt="Differential Swerve Drive" class="rounded-lg object-cover w-full h-40 transform transition-transform duration-300 group-hover:scale-105">
+                                <h3 class="text-lg font-bold mt-3">Differential Swerve Drive</h3>
+                                <p class="text-sm text-slate-600">An off-season project involving CAD, 3D printing, and embedded programming.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Connect Section -->
+            <section class="text-center py-8">
+                <h2 class="text-2xl font-bold mb-4">Connect With Me</h2>
+                <div class="flex justify-center items-center space-x-6">
+                    <a href="https://www.linkedin.com/in/tarang-gaddam/" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 text-slate-600 hover:text-blue-600 transition-colors duration-200">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                        <span class="font-medium">LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/tgaddam2" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 text-slate-600 hover:text-slate-900 transition-colors duration-200">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                        <span class="font-medium">GitHub</span>
+                    </a>
+                     <a href="mailto:taranggaddam@gmail.com" class="flex items-center space-x-2 text-slate-600 hover:text-red-600 transition-colors duration-200">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.003 5.884L10 11.882l7.997-5.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884zM18 8.118l-8 6-8-6V18a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+                        <span class="font-medium">Email</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="text-center py-6 border-t border-slate-200">
+                <p class="text-sm text-slate-500">&copy; <span id="current-year"></span> Tarang Gaddam | Built with HTML & Tailwind CSS</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Project Modal Structure -->
+    <div id="project-modal" class="modal hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-8 relative transform scale-95">
+            <button id="close-project-modal" class="absolute top-4 right-4 text-slate-500 hover:text-slate-800 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 id="modal-title" class="text-3xl font-bold mb-4"></h2>
+            <div id="modal-image-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                <!-- Images will be dynamically inserted here -->
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="text-xl font-bold border-b pb-2 mb-2">General Overview</h3>
+                    <p id="modal-desc-overview" class="text-slate-600 text-justify"></p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold border-b pb-2 mb-2">Key Contributions</h3>
+                    <ul id="modal-desc-highlights" class="list-disc list-inside text-slate-600 space-y-1">
+                        <!-- Highlights will be dynamically inserted here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Modal Structure -->
+    <div id="resume-modal" class="modal hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-4xl h-[90vh] overflow-hidden p-4 sm:p-6 relative transform scale-95 flex flex-col">
+            <button id="close-resume-modal" class="absolute top-4 right-4 text-slate-500 hover:text-slate-800 z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-2xl font-bold mb-4 flex-shrink-0">My Resume</h2>
+            <div class="flex-grow">
+                <!-- Replace 'path/to/your/resume.pdf' with the actual path to your resume file -->
+                <embed src="Tarang Gaddam Resume.pdf" type="application/pdf" width="100%" height="100%" />
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Set the current year in the footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- Project Modal Handling ---
+        const projectModal = document.getElementById('project-modal');
+        const projectModalContent = projectModal.querySelector('.modal-content');
+        const closeProjectModalBtn = document.getElementById('close-project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalImageGallery = document.getElementById('modal-image-gallery');
+        const modalDescOverview = document.getElementById('modal-desc-overview');
+        const modalDescHighlights = document.getElementById('modal-desc-highlights');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        const openProjectModal = (card) => {
+            modalTitle.textContent = card.dataset.title;
+            modalDescOverview.textContent = card.dataset.descOverview;
+            
+            // Clear previous images and highlights
+            modalImageGallery.innerHTML = '';
+            modalDescHighlights.innerHTML = '';
+
+            // Populate image gallery
+            const images = card.dataset.images.split(',');
+            images.forEach(src => {
+                const img = document.createElement('img');
+                img.src = src.trim();
+                img.alt = card.dataset.title;
+                img.className = 'w-full h-40 object-cover rounded-lg bg-slate-100';
+                modalImageGallery.appendChild(img);
+            });
+
+            // Populate highlights
+            const highlights = card.dataset.descHighlights.split(';');
+            highlights.forEach(text => {
+                if (text.trim()) {
+                    const li = document.createElement('li');
+                    li.textContent = text.trim();
+                    modalDescHighlights.appendChild(li);
+                }
+            });
+            
+            projectModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                projectModal.style.opacity = '1';
+                projectModalContent.style.transform = 'scale(1)';
+            }, 10);
+        };
+
+        const closeProjectModal = () => {
+            projectModal.style.opacity = '0';
+            projectModalContent.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                projectModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        };
+
+        projectCards.forEach(card => card.addEventListener('click', () => openProjectModal(card)));
+        closeProjectModalBtn.addEventListener('click', closeProjectModal);
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+        });
+
+        // --- Resume Modal Handling ---
+        const resumeModal = document.getElementById('resume-modal');
+        const resumeModalContent = resumeModal.querySelector('.modal-content');
+        const openResumeBtn = document.getElementById('open-resume-btn');
+        const closeResumeModalBtn = document.getElementById('close-resume-modal');
+
+        const openResumeModal = () => {
+            resumeModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                resumeModal.style.opacity = '1';
+                resumeModalContent.style.transform = 'scale(1)';
+            }, 10);
+        };
+
+        const closeResumeModal = () => {
+            resumeModal.style.opacity = '0';
+            resumeModalContent.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                resumeModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        };
+
+        openResumeBtn.addEventListener('click', openResumeModal);
+        closeResumeModalBtn.addEventListener('click', closeResumeModal);
+        resumeModal.addEventListener('click', (e) => {
+            if (e.target === resumeModal) closeResumeModal();
+        });
+
+        // --- General: Close modals with Escape key ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!projectModal.classList.contains('hidden')) closeProjectModal();
+                if (!resumeModal.classList.contains('hidden')) closeResumeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
