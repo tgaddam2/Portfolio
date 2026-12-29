@@ -254,141 +254,223 @@
           <h2 class="text-xs font-mono uppercase tracking-widest text-ucla-blue font-semibold">Clubs &amp; Leadership</h2>
           <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Engineering Experience</h3>
         </div>
-        <p class="text-sm text-slate-500">Click any experience for full technical details, photos, and videos.</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Experience 1: Bruin Formula Racing -->
-        <article
-          onclick="openExperienceModal('fsae')"
-          class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
-        >
-          <div class="relative h-52 overflow-hidden bg-slate-100">
-            <img
-              src="images/fsae/thumbnail.jpg"
-              alt="Bruin Formula Racing FSAE Drivetrain"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            />
-            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-medium backdrop-blur-sm">
-              Details &amp; Media
-            </div>
+      <!-- Bruin Formula Racing (FSAE) — 3 Separate Role Cards -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-ucla-blue"></span>
+            <h4 class="text-lg font-bold text-slate-900">Bruin Formula Racing (FSAE)</h4>
           </div>
+          <span class="text-xs font-mono text-slate-500">UCLA &bull; Sept 2024 – Present</span>
+        </div>
 
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
-              <span>Sept 2024 – Present</span>
-              <span class="text-slate-400">UCLA</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- FSAE Card 1: Hub Motor Lead -->
+          <article
+            onclick="openExperienceModal('fsae_hub')"
+            class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+          >
+            <div class="relative h-48 overflow-hidden bg-slate-100">
+              <img
+                src="images/fsae/hub motor lead/thumbnail.png"
+                alt="Bruin Formula Racing Planetary Gearbox CAD"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
             </div>
-            <h4 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
-              Bruin Formula Racing (FSAE)
-            </h4>
-            <p class="text-sm font-medium text-slate-700 mt-0.5">
-              Hub Motor Lead &bull; Drivetrain Mounts RE
-            </p>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
-              Leading the transition to an in-wheel hub motor drivetrain with a 7.5:1 planetary gearbox, and engineering topology-optimized, CNC-machined differential and motor mounts.
-            </p>
 
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">SolidWorks</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Ansys FEA</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">CNC</span>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
+                <span>Sept 2024 – Present</span>
+                <span class="text-slate-400">FSAE</span>
               </div>
-              <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
-                Read more &rarr;
-              </span>
-            </div>
-          </div>
-        </article>
+              <h5 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
+                Hub Motor Lead
+              </h5>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Leading the in-wheel hub motor drivetrain transition by designing a 7.5:1 planetary gearbox within a 5-inch envelope across 10+ gear trade studies.
+              </p>
 
-        <!-- Experience 2: ASME Flagship Robotics -->
-        <article
-          onclick="openExperienceModal('asme')"
-          class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
-        >
-          <div class="relative h-52 overflow-hidden bg-slate-100">
-            <img
-              src="images/asme/thumbnail.jpg"
-              alt="ASME Flagship Robotics Apollo Weapon Subteam"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            />
-            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-medium backdrop-blur-sm">
-              Details &amp; Media
-            </div>
-          </div>
-
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
-              <span>Sept 2024 – Present</span>
-              <span class="text-slate-400">UCLA</span>
-            </div>
-            <h4 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
-              ASME Flagship Robotics
-            </h4>
-            <p class="text-sm font-medium text-slate-700 mt-0.5">
-              Apollo Weapon Subteam Member
-            </p>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
-              Designing high-strength weapon mount columns validated in Ansys FEA and integrating impact-rated motion hardware for robot-on-robot combat.
-            </p>
-
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">SolidWorks</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Ansys FEA</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Robotics</span>
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">SolidWorks</span>
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Gearboxes</span>
+                </div>
+                <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
+                  Read more &rarr;
+                </span>
               </div>
-              <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
-                Read more &rarr;
-              </span>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Experience 3: FIRST Robotics (Single card, split in popup) -->
-        <article
-          onclick="openExperienceModal('first')"
-          class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
-        >
-          <div class="relative h-52 overflow-hidden bg-slate-100">
-            <img
-              src="images/first/thumbnail 1.png"
-              alt="FIRST Robotics Competition and FIRST Tech Challenge"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            />
-            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-medium backdrop-blur-sm">
-              Details &amp; Media
+          <!-- FSAE Card 2: Drivetrain Differential & Motor Mounts RE -->
+          <article
+            onclick="openExperienceModal('fsae_mounts')"
+            class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+          >
+            <div class="relative h-48 overflow-hidden bg-slate-100">
+              <img
+                src="images/fsae/mounts/thumbnail.jpg"
+                alt="Bruin Formula Racing Differential and Motor Mounts Assembly"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
             </div>
-          </div>
 
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
-              <span>Jan 2021 – May 2024</span>
-              <span class="text-slate-400">Orlando, FL</span>
-            </div>
-            <h4 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
-              FIRST Robotics (FRC &amp; FTC)
-            </h4>
-            <p class="text-sm font-medium text-slate-700 mt-0.5">
-              1902 Exploding Bacon &bull; 20344 Cattlebots
-            </p>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
-              Directed mechanical design for a 40-member FRC team, built a 90%+ reliability climber, and founded FTC 20344 Cattlebots from inception to state recognition.
-            </p>
-
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Onshape</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Leadership</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Prototyping</span>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
+                <span>May 2025 – May 2026</span>
+                <span class="text-slate-400">FSAE</span>
               </div>
-              <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
-                Read more &rarr;
-              </span>
+              <h5 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
+                Drivetrain Mounts RE
+              </h5>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Redesigned differential and motor mounts with shim-based tensioning, achieving a 23.57% mass reduction, 1.6 FOS in Ansys FEA, and in-house CNC fabrication.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Ansys FEA</span>
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">CNC</span>
+                </div>
+                <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
+                  Read more &rarr;
+                </span>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+
+          <!-- FSAE Card 3: Chain Tensioner Tool (Sept 2024 – May 2025) -->
+          <article
+            onclick="openExperienceModal('fsae_tensioner')"
+            class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+          >
+            <div class="relative h-48 overflow-hidden bg-slate-100">
+              <!-- Swap src below if you add a dedicated chain tensioner photo -->
+              <img
+                src="images/fsae/chain tensioner/thumbnail.png"
+                alt="Bruin Formula Racing Chain Tensioner Tool"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
+                <span>Sept 2024 – May 2025</span>
+                <span class="text-slate-400">FSAE</span>
+              </div>
+              <h5 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
+                Chain Tensioner Tool
+              </h5>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Designed a chain tensioner tool rated for 4500 N of force to measure friction-induced changes in motor-differential chain length.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">4500 N Rated</span>
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Testing</span>
+                </div>
+                <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
+                  Read more &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Robotics & Additional Leadership -->
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+          <h4 class="text-lg font-bold text-slate-900">Robotics &amp; Additional Leadership</h4>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Experience: ASME Flagship Robotics -->
+          <article
+            onclick="openExperienceModal('asme')"
+            class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+          >
+            <div class="relative h-52 overflow-hidden bg-slate-100">
+              <img
+                src="images/asme/thumbnail.jpg"
+                alt="ASME Flagship Robotics Apollo Weapon Subteam"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
+                <span>Sept 2024 – Present</span>
+                <span class="text-slate-400">UCLA</span>
+              </div>
+              <h5 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
+                ASME Flagship Robotics
+              </h5>
+              <p class="text-sm font-medium text-slate-700 mt-0.5">
+                Apollo Weapon Subteam Member
+              </p>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
+                Designing high-strength weapon mount columns validated in Ansys FEA and integrating impact-rated motion hardware for robot-on-robot combat.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">SolidWorks</span>
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Ansys FEA</span>
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Robotics</span>
+                </div>
+                <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
+                  Read more &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Experience: FIRST Robotics (Single card, split in popup) -->
+          <article
+            onclick="openExperienceModal('first')"
+            class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover"
+          >
+            <div class="relative h-52 overflow-hidden bg-slate-100">
+              <img
+                src="images/first/thumbnail 1.png"
+                alt="FIRST Robotics Competition and FIRST Tech Challenge"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono text-ucla-blue mb-1.5">
+                <span>Jan 2021 – May 2024</span>
+                <span class="text-slate-400">Orlando, FL</span>
+              </div>
+              <h5 class="text-lg font-bold text-slate-900 group-hover:text-ucla-blue transition-colors">
+                FIRST Robotics (FRC &amp; FTC)
+              </h5>
+              <p class="text-sm font-medium text-slate-700 mt-0.5">
+                1902 Exploding Bacon &bull; 20344 Cattlebots
+              </p>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
+                Directed mechanical design for a 40-member FRC team, built a 90%+ reliability climber, and founded FTC 20344 Cattlebots from inception to state recognition.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Onshape</span>
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Leadership</span>
+                  <span class="px-2 py-0.5 text-xs rounded bg-ucla-light text-ucla-darker font-medium">Prototyping</span>
+                </div>
+                <span class="text-xs font-semibold text-ucla-blue group-hover:translate-x-0.5 transition-transform">
+                  Read more &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -399,7 +481,6 @@
           <h2 class="text-xs font-mono uppercase tracking-widest text-ucla-blue font-semibold">Projects &amp; Research</h2>
           <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Selected Technical Work</h3>
         </div>
-        <p class="text-sm text-slate-500">Click any project for full details and photos.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -762,7 +843,6 @@
                 class="px-2.5 py-0.5 rounded-full bg-ucla-darker text-white text-xs font-mono font-medium"
               ></span>
             </div>
-            <span class="text-xs font-medium text-slate-600">Click any photo or video to expand</span>
           </div>
 
           <div id="expGalleryGroups" class="space-y-8">
@@ -849,31 +929,24 @@
 
     // ==================== EXPERIENCE DETAILS & GROUPED MEDIA ====================
     const experienceData = {
-      fsae: {
-        meta: 'Sept 2024 – Present • Los Angeles, CA',
-        title: 'Bruin Formula Racing (FSAE)',
-        folder: 'images/fsae/',
-        tools: ['SolidWorks', 'Ansys FEA', 'Altair Inspire', 'CNC Milling', 'Manual Machining', 'Topology Optimization'],
+      fsae_hub: {
+        meta: 'Bruin Formula Racing (FSAE) • Sept 2024 – Present • Los Angeles, CA',
+        title: 'Hub Motor Lead',
+        folder: 'images/fsae/hub motor lead/',
+        tools: ['SolidWorks', 'Gear Trade Studies', 'Drivetrain Architecture', 'DFM'],
         roles: [
           {
-            title: 'Hub Motor Lead',
+            title: 'In-Wheel Hub Motor & Planetary Gearbox',
             dates: 'Sept 2024 – Present',
-            bullets: [
-              'Leading the team’s transition to an in-wheel hub motor drivetrain by developing a planetary gearbox architecture and establishing a 6–9 month implementation roadmap for vehicle integration.',
-              'Designing a 7.5:1 planetary gearbox in SolidWorks for a 13.8 Nm motor within a 5-inch diameter envelope, establishing 20+ design constraints to guide gearbox layout, mounting interfaces, and future vehicle integration.',
-              'Evaluating 10+ gear configurations through trade studies, analyzing gear mesh forces, planet pin shear loading, packaging constraints, and manufacturability to optimize gearbox performance.'
-            ]
-          },
-          {
-            title: 'Drivetrain Differential & Motor Mounts Responsible Engineer',
-            dates: 'May 2025 – May 2026',
-            bullets: [
-              'Designed differential and motor mounts in SolidWorks to accommodate a drivetrain architecture shift, transitioning from eccentric chain tensioning to a shim-based system with structural through-bolted chassis integration.',
-              'Resolved prior-year reliability issues by moving from tab-mounted brackets to through-bolt structural integration while improving overall drivetrain packaging.',
-              'Validated mount integrity using Ansys FEA, achieving a 1.6 factor of safety under peak dynamic loading and simulated 2g vehicle forces.',
-              'Achieved a 23.57% reduction in component mass through topology optimization while maintaining all structural requirements for endurance and sprint competitions.',
-              'Manufactured mounts in-house using CNC and manual machining to guarantee tight tolerances for proper chain alignment.'
-            ]
+            par: {
+              problem: 'Transitioning the vehicle to an in-wheel hub motor drivetrain required packaging a high-reduction planetary gearbox for a 13.8 Nm motor within a tight 5-inch diameter envelope while accounting for gear mesh forces, planet pin shear loading, mounting interfaces, and manufacturability.',
+              action: [
+                'Established a 6–9 month implementation roadmap and 20+ design constraints to guide gearbox layout, mounting interfaces, and future vehicle integration.',
+                'Designing a 7.5:1 planetary gearbox architecture in SolidWorks sized to fit the 5-inch diameter wheel envelope.',
+                'Evaluated 10+ gear configurations through trade studies analyzing gear mesh forces, planet pin shear loading, packaging constraints, and manufacturability.'
+              ],
+              results: 'Delivered a trade-study-backed planetary gearbox architecture and 6–9 month integration roadmap guiding the team’s transition to an in-wheel hub motor drivetrain.'
+            }
           }
         ],
         mediaGroups: [
@@ -883,7 +956,30 @@
             items: [
               { file: 'planetary gearbox cad.png' }
             ]
-          },
+          }
+        ]
+      },
+      fsae_mounts: {
+        meta: 'Bruin Formula Racing (FSAE) • May 2025 – May 2026 • Los Angeles, CA',
+        title: 'Drivetrain Differential & Motor Mounts Responsible Engineer',
+        folder: 'images/fsae/mounts/',
+        tools: ['SolidWorks', 'Ansys FEA', 'Altair Inspire', 'CNC Milling', 'Manual Machining', 'Topology Optimization'],
+        roles: [
+          {
+            title: 'Differential & Motor Mounts Redesign',
+            dates: 'May 2025 – May 2026',
+            par: {
+              problem: 'Prior-year tab-mounted brackets caused reliability issues, and a drivetrain architecture shift required moving from eccentric chain tensioning to a shim-based system while improving packaging, reducing mass, and withstanding endurance and sprint competition loads.',
+              action: [
+                'Designed new differential and motor mounts in SolidWorks transitioning to a shim-based chain tensioning system with structural through-bolted chassis integration.',
+                'Applied topology optimization in Altair Inspire and validated mount integrity in Ansys FEA under peak dynamic loading and simulated 2g vehicle forces.',
+                'Manufactured mounts in-house using CNC milling and manual machining to hold tight tolerances for proper chain alignment.'
+              ],
+              results: 'Resolved prior-year tab-mount reliability issues, reduced component mass by 23.57%, and maintained a 1.6 factor of safety under 2g dynamic loads while meeting all endurance and sprint structural requirements.'
+            }
+          }
+        ],
+        mediaGroups: [
           {
             title: 'CNC & Manual Machining',
             caption: 'In-house CNC milling and manual machining of shim-based differential and motor mounts to hold tight chain-alignment tolerances.',
@@ -912,6 +1008,36 @@
               { file: 'diff assembly.png' },
               { file: 'motor assembly.png' },
               { file: 'full assembly.png' }
+            ]
+          }
+        ]
+      },
+      fsae_tensioner: {
+        meta: 'Bruin Formula Racing (FSAE) • Sept 2024 – May 2025 • Los Angeles, CA',
+        title: 'Chain Tensioner Tool',
+        folder: 'images/fsae/chain tensioner/',
+        tools: ['Mechanical Design', 'High-Load Tooling (4500 N)', 'Drivetrain Testing'],
+        roles: [
+          {
+            title: 'Chain Tensioner Tool Design',
+            dates: 'Sept 2024 – May 2025',
+            par: {
+              problem: 'The team needed a way to quantify changes in motor-to-differential chain length caused by friction under high drivetrain loading.',
+              action: [
+                'Designed a chain tensioner tool engineered to handle 4500 N of force to apply load and measure changes in motor-differential chain length due to friction.'
+              ],
+              results: 'Delivered a 4500 N-rated testing tool enabling direct measurement of friction-induced chain length variation between the motor and differential.'
+            }
+          }
+        ],
+        mediaGroups: [
+          // Add your chain tensioner photos or renders here, e.g.:
+          {
+            title: 'Chain Tensioner Tool CAD & Testing',
+            caption: '4500 N-rated chain tensioner tool for measuring motor-differential chain length change.',
+            items: [ 
+              { file: 'hook assembly.png' },
+              { file: 'chain tensioner assembly.jpg' }, 
             ]
           }
         ]
@@ -1136,23 +1262,60 @@
       document.getElementById('expModalMeta').textContent = exp.meta;
       document.getElementById('expModalTitle').textContent = exp.title;
 
-      // Render detailed roles & bullets
-      const rolesHtml = exp.roles.map(role => `
-        <div class="space-y-2.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h4 class="text-base font-bold text-slate-900">${role.title}</h4>
-            <span class="text-xs font-mono text-ucla-darker font-medium">${role.dates}</span>
+      // Render detailed roles (Problem–Action–Results cards when `role.par` exists, else bullets)
+      const rolesHtml = exp.roles.map(role => {
+        if (role.par) {
+          return `
+            <div class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h4 class="text-base font-bold text-slate-900">${role.title}</h4>
+                <span class="text-xs font-mono text-ucla-darker font-medium">${role.dates}</span>
+              </div>
+
+              <div class="space-y-3">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-slate-500 p-4">
+                  <h5 class="text-xs font-mono uppercase tracking-wider text-slate-600 font-semibold mb-1.5">Problem</h5>
+                  <p class="text-sm text-slate-700 leading-relaxed">${role.par.problem}</p>
+                </div>
+
+                <div class="rounded-xl bg-ucla-light/55 border border-ucla-blue/20 border-l-4 border-l-ucla-blue p-4">
+                  <h5 class="text-xs font-mono uppercase tracking-wider text-ucla-darker font-semibold mb-2">Action</h5>
+                  <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+                    ${role.par.action.map(a => `
+                      <li class="flex gap-2.5">
+                        <span class="text-ucla-blue font-bold mt-0.5">&bull;</span>
+                        <span>${a}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 border-l-4 border-l-emerald-600 p-4">
+                  <h5 class="text-xs font-mono uppercase tracking-wider text-emerald-800 font-semibold mb-1.5">Results</h5>
+                  <p class="text-sm text-slate-700 leading-relaxed">${role.par.results}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h4 class="text-base font-bold text-slate-900">${role.title}</h4>
+              <span class="text-xs font-mono text-ucla-darker font-medium">${role.dates}</span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-600 leading-relaxed">
+              ${role.bullets.map(b => `
+                <li class="flex gap-2.5">
+                  <span class="text-ucla-blue font-bold mt-0.5">&bull;</span>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
           </div>
-          <ul class="space-y-2 text-sm text-slate-600 leading-relaxed">
-            ${role.bullets.map(b => `
-              <li class="flex gap-2.5">
-                <span class="text-ucla-blue font-bold mt-0.5">&bull;</span>
-                <span>${b}</span>
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       const toolsHtml = `
         <div class="flex flex-wrap gap-2 pt-2">
@@ -1166,77 +1329,87 @@
       activeFlatMedia = [];
       let runningIndex = 0;
 
-      expGalleryGroups.innerHTML = exp.mediaGroups.map(group => {
-        const itemsHtml = group.items.map(item => {
-          const src = resolveMediaSrc(exp.folder, item.file);
-          const isVideo = isVideoItem(item);
-          const idx = runningIndex++;
+      if (exp.mediaGroups && exp.mediaGroups.length > 0) {
+        expGalleryGroups.innerHTML = exp.mediaGroups.map(group => {
+          const itemsHtml = group.items.map(item => {
+            const src = resolveMediaSrc(exp.folder, item.file);
+            const isVideo = isVideoItem(item);
+            const idx = runningIndex++;
 
-          activeFlatMedia.push({
-            src,
-            isVideo,
-            title: group.title
-          });
+            activeFlatMedia.push({
+              src,
+              isVideo,
+              title: group.title
+            });
 
-          if (isVideo) {
+            if (isVideo) {
+              return `
+                <button
+                  type="button"
+                  onclick="openLightbox(${idx})"
+                  class="group relative aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-slate-900 hover:border-ucla-blue transition-colors focus:outline-none focus:ring-2 focus:ring-ucla-blue"
+                >
+                  <video
+                    src="${src}#t=0.1"
+                    muted
+                    preload="metadata"
+                    playsinline
+                    class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
+                  ></video>
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="w-11 h-11 rounded-full bg-ucla-blue/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </span>
+                  </div>
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-slate-900/85 text-white text-[10px] font-mono uppercase tracking-wider">
+                    Video
+                  </span>
+                </button>
+              `;
+            }
+
             return `
               <button
                 type="button"
                 onclick="openLightbox(${idx})"
-                class="group relative aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-slate-900 hover:border-ucla-blue transition-colors focus:outline-none focus:ring-2 focus:ring-ucla-blue"
+                class="group aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 hover:border-ucla-blue transition-colors focus:outline-none focus:ring-2 focus:ring-ucla-blue"
               >
-                <video
-                  src="${src}#t=0.1"
-                  muted
-                  preload="metadata"
-                  playsinline
-                  class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
-                ></video>
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <span class="w-11 h-11 rounded-full bg-ucla-blue/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                    <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
-                  </span>
-                </div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-slate-900/85 text-white text-[10px] font-mono uppercase tracking-wider">
-                  Video
-                </span>
+                <img
+                  src="${src}"
+                  alt="${group.title}"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
               </button>
             `;
-          }
+          }).join('');
 
           return `
-            <button
-              type="button"
-              onclick="openLightbox(${idx})"
-              class="group aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 hover:border-ucla-blue transition-colors focus:outline-none focus:ring-2 focus:ring-ucla-blue"
-            >
-              <img
-                src="${src}"
-                alt="${group.title}"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-            </button>
+            <div class="rounded-xl border border-slate-200 bg-surface-bg p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h5 class="text-sm font-bold text-slate-900">${group.title}</h5>
+                <span class="text-xs font-mono font-semibold text-ucla-darker">${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${group.caption}</p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                ${itemsHtml}
+              </div>
+            </div>
           `;
         }).join('');
 
-        return `
-          <div class="rounded-xl border border-slate-200 bg-surface-bg p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <h5 class="text-sm font-bold text-slate-900">${group.title}</h5>
-              <span class="text-xs font-mono font-semibold text-ucla-darker">${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${group.caption}</p>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              ${itemsHtml}
-            </div>
+        expGalleryCountBadge.textContent = `${activeFlatMedia.length} ${activeFlatMedia.length === 1 ? 'item' : 'items'}`;
+        expGalleryCountBadge.classList.remove('hidden');
+      } else {
+        expGalleryCountBadge.classList.add('hidden');
+        expGalleryGroups.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-300 bg-surface-bg p-6 text-center text-sm text-slate-600">
+            Photos and CAD renders for this role will be added soon.
           </div>
         `;
-      }).join('');
-
-      expGalleryCountBadge.textContent = `${activeFlatMedia.length} ${activeFlatMedia.length === 1 ? 'item' : 'items'}`;
+      }
 
       expModalScroll.scrollTop = 0;
       experienceModal.classList.remove('hidden');
